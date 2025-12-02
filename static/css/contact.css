@@ -1,0 +1,188 @@
+/* ----------------------------------------------
+   CONTACT PAGE - Perfect Responsive Two-Column Layout
+---------------------------------------------- */
+
+body {
+  background-color: #f8faff;
+  font-family: 'Poppins', sans-serif;
+  color: #212529;
+  margin: 0;
+  padding: 0;
+}
+
+/* Main Section */
+section {
+  padding: 50px 0 30px; /* reduced bottom padding */
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* Heading */
+h2 {
+  font-size: 1.9rem;
+  font-weight: 700;
+  color: #0c1a2a;
+  text-align: center;
+  margin-bottom: 15px;
+}
+
+.text-muted {
+  text-align: center;
+  font-size: 1rem;
+  color: #6c757d !important;
+  margin-bottom: 40px;
+}
+
+/* Two-column responsive row */
+.contact-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: stretch;
+  gap: 30px;
+}
+
+/* Left: Contact Form */
+.contact-form {
+  flex: 1 1 55%;
+  background: #fff;
+  border-radius: 12px;
+  padding: 2rem;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.07);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.3s ease;
+}
+
+.contact-form:hover {
+  transform: translateY(-2px);
+}
+
+/* Labels and Inputs */
+form label {
+  font-weight: 600;
+  color: #212529;
+  margin-bottom: 6px;
+  font-size: 0.95rem;
+}
+
+form input,
+form textarea {
+  width: 100%;
+  border-radius: 8px;
+  border: 1px solid #ced4da;
+  padding: 10px 12px;
+  font-size: 0.95rem;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+form input:focus,
+form textarea:focus {
+  border-color: #0d6efd;
+  box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.15);
+  outline: none;
+}
+
+textarea {
+  min-height: 130px;
+  resize: vertical;
+}
+
+/* Button */
+.btn-primary {
+  background: linear-gradient(90deg, #0d6efd, #2563eb);
+  border: none;
+  border-radius: 8px;
+  padding: 12px;
+  font-weight: 600;
+  width: 100%;
+  transition: all 0.3s ease;
+  margin-top: 10px;
+}
+
+.btn-primary:hover {
+  background: linear-gradient(90deg, #2563eb, #1d4ed8);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 14px rgba(13, 110, 253, 0.3);
+}
+
+/* Right: Office Info */
+.office-info {
+  flex: 1 1 40%;
+  background: #f0f4ff;
+  border-radius: 12px;
+  padding: 2rem;
+  box-shadow: 0 3px 15px rgba(0, 0, 0, 0.05);
+}
+
+.office-info h5,
+.office-info h6 {
+  color: #0d6efd;
+  font-weight: 700;
+}
+
+.office-info p {
+  color: #333;
+  font-size: 0.95rem;
+  margin-bottom: 0.6rem;
+}
+
+/* Reduce blank space below cards */
+section .container {
+  margin-bottom: 0;
+}
+
+/* Tablet View */
+@media (max-width: 992px) {
+  section {
+    padding: 40px 15px;
+  }
+
+  .contact-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .contact-form,
+  .office-info {
+    width: 100%;
+  }
+
+  .office-info {
+    text-align: center;
+  }
+
+  h2 {
+    font-size: 1.6rem;
+  }
+}
+
+/* Mobile View */
+@media (max-width: 576px) {
+  section {
+    padding: 30px 10px;
+  }
+
+  .contact-form,
+  .office-info {
+    padding: 1.5rem;
+  }
+
+  form input,
+  form textarea {
+    font-size: 0.9rem;
+  }
+
+  h2 {
+    font-size: 1.4rem;
+  }
+
+  .btn-primary {
+    font-size: 0.9rem;
+  }
+}

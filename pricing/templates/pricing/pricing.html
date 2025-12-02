@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Pricing | Laundry App Store UK{% endblock %}
+
+{% block content %}
+<section class="py-5">
+  <div class="container">
+
+    <div class="text-center mb-4">
+      <h2 class="fw-bold">Simple, Transparent UK Pricing</h2>
+      <p class="text-muted">
+        Clear and transparent pricing designed for UK customers, with no hidden costs.
+      </p>
+    </div>
+
+    <div class="row gy-4 justify-content-center">
+      {% for service in services %}
+      <div class="col-md-4">
+        <div class="p-4 shadow-sm pricing-card h-100 text-center">
+
+          {% if service.image %}
+          <img src="{{ service.image.url }}" alt="{{ service.title }}" class="img-fluid mb-3"
+               style="border-radius: 10px; height: 180px; object-fit: cover;">
+          {% endif %}
+
+          <h5 class="fw-semibold mb-2">{{ service.title }}</h5>
+          <p class="fw-bold text-primary display-6">£{{ service.price }}</p>
+          <p class="small text-muted">{{ service.description|truncatewords:25 }}</p>
+        </div>
+      </div>
+      {% empty %}
+      <p class="text-center text-muted">No services available yet. Please add them in the Admin panel.</p>
+      {% endfor %}
+    </div>
+
+  </div>
+</section>
+{% endblock %}

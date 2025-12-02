@@ -1,0 +1,158 @@
+/* ----------------------------------------------
+   REGISTER PAGE - Clean, Responsive, No Navbar/Footer
+---------------------------------------------- */
+
+body {
+  background-color: #f8faff;
+  font-family: 'Poppins', sans-serif;
+  color: #212529;
+  margin: 0;
+  padding: 0;
+}
+
+/* ✅ Hide Navbar and Footer Only for Register Page */
+body .navbar,
+body footer {
+  display: none !important;
+}
+
+/* ✅ Fullscreen Center Alignment */
+.register-page {
+  min-height: 90vh; /* full viewport height */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #f8faff;
+  padding: 20px;
+}
+
+/* ✅ Form Card Styling */
+.register-page .container {
+  background: #fff;
+  border-radius: 15px;
+  padding: 2.5rem 2rem;
+  box-shadow: 0 6px 25px rgba(0, 0, 0, 0.08);
+  max-width: 480px;
+  width: 100%;
+  transition: all 0.3s ease-in-out;
+}
+
+.register-page .container:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+}
+
+/* ✅ Heading */
+.register-page h2 {
+  text-align: center;
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #0c1a2a;
+  margin-bottom: 25px;
+}
+
+/* ✅ Form Labels */
+.register-page form label {
+  font-weight: 600;
+  color: #333;
+  font-size: 0.95rem;
+  display: block;
+  margin-bottom: 5px;
+}
+
+/* ✅ Input Fields */
+.register-page form input {
+  border-radius: 8px;
+  border: 1px solid #ced4da;
+  padding: 10px 12px;
+  font-size: 0.95rem;
+  width: 100%;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  margin-bottom: 15px;
+}
+
+.register-page form input:focus {
+  border-color: #0d6efd;
+  box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.15);
+  outline: none;
+}
+
+/* ✅ Register Button */
+.register-page .btn-success {
+  background: linear-gradient(90deg, #16a34a, #0f9d58);
+  border: none;
+  border-radius: 8px;
+  padding: 12px;
+  font-weight: 600;
+  font-size: 1rem;
+  letter-spacing: 0.3px;
+  color: #fff;
+  transition: all 0.3s ease;
+  width: 100%;
+}
+
+.register-page .btn-success:hover {
+  background: linear-gradient(90deg, #0f9d58, #0b8e47);
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(15, 157, 88, 0.3);
+}
+
+/* ✅ Footer Text (Login Link) */
+.register-page p {
+  text-align: center;
+  font-size: 0.9rem;
+  color: #555;
+  margin-top: 15px;
+}
+
+.register-page p a {
+  color: #0d6efd;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.register-page p a:hover {
+  text-decoration: underline;
+}
+
+/* ----------------------------------------------
+   ✅ RESPONSIVE DESIGN
+---------------------------------------------- */
+
+/* Tablet View */
+@media (max-width: 992px) {
+  .register-page .container {
+    max-width: 400px;
+    padding: 2rem 1.5rem;
+  }
+
+  .register-page h2 {
+    font-size: 1.6rem;
+  }
+}
+
+/* Mobile View */
+@media (max-width: 576px) {
+  .register-page {
+    padding: 15px;
+  }
+
+  .register-page .container {
+    max-width: 100%;
+    padding: 1.8rem 1.2rem;
+    border-radius: 10px;
+  }
+
+  .register-page h2 {
+    font-size: 1.4rem;
+    margin-bottom: 20px;
+  }
+
+  .register-page form input {
+    font-size: 0.9rem;
+  }
+
+  .register-page .btn-success {
+    font-size: 0.9rem;
+  }
+}

@@ -1,0 +1,79 @@
+<nav
+  class="navbar navbar-expand-lg navbar-light bg-white shadow-sm fixed-top w-100"
+>
+  <div class="container-fluid px-4">
+    <!-- Brand -->
+    <a class="navbar-brand fw-bold text-primary" href="{% url 'home' %}">
+      Laundry<span class="text-dark">App</span>
+    </a>
+
+    <!-- Toggle Button for Mobile -->
+    <button
+      class="navbar-toggler"
+      type="button"
+      data-bs-toggle="collapse"
+      data-bs-target="#navbarNav"
+    >
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- Navbar Links -->
+    <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+      <ul class="navbar-nav mb-2 mb-lg-0">
+        <li class="nav-item">
+          <a class="nav-link" href="{% url 'home' %}">Home</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="{% url 'services' %}">Services</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="{% url 'pricing' %}">Pricing</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="{% url 'booking' %}">Booking</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="{% url 'contact' %}">Contact</a>
+        </li>
+
+        {% if user.is_authenticated %}
+        <li class="nav-item">
+          <a class="nav-link" href="{% url 'cart:cart' %}">
+            <i class="bi bi-cart"></i> Cart
+          </a>
+        </li>
+        <li class="nav-item dropdown">
+          <a
+            class="nav-link dropdown-toggle"
+            href="#"
+            role="button"
+            data-bs-toggle="dropdown"
+          >
+            {{ user.username }}
+          </a>
+          <ul class="dropdown-menu dropdown-menu-end logout-menu">
+            <li>
+              <a
+                class="dropdown-item logout-btn"
+                href="{% url 'accounts:logout' %}"
+              >
+                Logout
+              </a>
+            </li>
+          </ul>
+        </li>
+        {% else %}
+        <li class="nav-item">
+          <a class="nav-link" href="{% url 'accounts:login' %}">Login</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="{% url 'accounts:register' %}">Register</a>
+        </li>
+        {% endif %}
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Spacer for Fixed Navbar -->
+<div style="height: 80px"></div>

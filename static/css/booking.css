@@ -1,0 +1,103 @@
+/* ------------------------------
+   Booking Form Page Styling
+   ------------------------------ */
+
+body {
+  background-color: #f8f9fa;
+  font-family: 'Poppins', sans-serif;
+}
+
+/* Section Container */
+section {
+  padding-top: 60px;
+  padding-bottom: 60px;
+}
+
+/* Card Styling */
+.card {
+  border-radius: 12px;
+  border: none;
+  background-color: #fff;
+  box-shadow: 0 4px 25px rgba(0, 0, 0, 0.08);
+  transition: all 0.3s ease;
+}
+.card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 30px rgba(0, 0, 0, 0.1);
+}
+
+/* Labels */
+form label {
+  font-weight: 600;
+  color: #212529;
+  margin-bottom: 4px;
+  display: block;
+}
+
+/* Inputs, Textareas, Selects */
+form input,
+form textarea,
+form select {
+  width: 100%;
+  border-radius: 8px;
+  border: 1px solid #ced4da;
+  padding: 10px 12px;
+  font-size: 0.95rem;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+form input:focus,
+form textarea:focus,
+form select:focus {
+  border-color: #0d6efd;
+  box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.15);
+  outline: none;
+}
+
+/* Textarea height */
+textarea {
+  min-height: 80px;
+  resize: vertical;
+}
+
+/* Submit Button */
+.btn-primary {
+  background-color: #0d6efd;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 20px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+  background-color: #0b5ed7;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(13, 110, 253, 0.3);
+}
+
+/* Success Message */
+.alert-success {
+  background-color: #d1e7dd;
+  border-color: #badbcc;
+  color: #0f5132;
+  border-radius: 10px;
+  font-weight: 500;
+  padding: 12px;
+}
+
+/* Responsive Layout */
+@media (max-width: 768px) {
+  .card {
+    padding: 1.5rem !important;
+  }
+  form input,
+  form textarea,
+  form select {
+    font-size: 0.9rem;
+  }
+  h2 {
+    font-size: 1.5rem;
+  }
+}

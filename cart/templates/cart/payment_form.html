@@ -1,0 +1,93 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Enter Payment Details | Laundry App
+{% endblock %}
+
+{% block content %}
+<section class="py-5 text-center">
+  <div class="container">
+    <h2 class="fw-bold text-primary mb-3">Enter Payment Details 💳</h2>
+    <p class="text-muted mb-4">Please fill in your details to complete the payment.</p>
+
+    <div class="card shadow-sm mx-auto p-4" style="max-width: 500px;">
+      <form method="POST">
+        {% csrf_token %}
+        <div class="mb-3 text-start">
+          <label class="form-label">Full Name</label>
+          <input type="text" name="full_name" class="form-control" required>
+        </div>
+        <div class="mb-3 text-start">
+          <label class="form-label">Email Address</label>
+          <input type="email" name="email" class="form-control" required>
+        </div>
+
+        <!-- Payment Method -->
+        <div class="mb-3 text-start">
+          <label class="form-label">Select Payment Method</label>
+          <select id="paymentMethod" name="payment_method" class="form-select" required>
+            <option value="card">Credit / Debit Card</option>
+            <option value="upi">UPI (PhonePe, Google Pay, Paytm)</option>
+          </select>
+        </div>
+
+        <!-- Card Fields -->
+        <div id="cardFields">
+          <div class="mb-3 text-start">
+            <label class="form-label">Card Number</label>
+            <input type="text" name="card_number" class="form-control" placeholder="1234 5678 9012 3456">
+          </div>
+          <div class="row">
+            <div class="col">
+              <label class="form-label">Expiry Date (MM/YY)</label>
+              <input type="text" name="expiry" class="form-control" placeholder="08/27">
+            </div>
+            <div class="col">
+              <label class="form-label">CVV</label>
+              <input type="password" name="cvv" class="form-control" placeholder="***">
+            </div>
+          </div>
+        </div>
+
+        <!-- UPI Fields -->
+        <div id="upiFields" style="display:none;">
+          <div class="mb-3 text-start">
+            <label class="form-label">UPI App</label>
+            <select name="upi_app" class="form-select">
+              <option value="PhonePe">PhonePe</option>
+              <option value="Google Pay">Google Pay</option>
+              <option value="Paytm">Paytm</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+          <div class="mb-3 text-start">
+            <label class="form-label">UPI ID</label>
+            <input type="text" name="upi_id" class="form-control" placeholder="example@upi">
+          </div>
+        </div>
+
+        <!-- Pay Button -->
+        <button type="submit" class="btn btn-primary w-100 mt-4">
+          Pay £{{ total|floatformat:2 }}
+        </button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<script>
+  const paymentSelect = document.getElementById('paymentMethod');
+  const cardFields = document.getElementById('cardFields');
+  const upiFields = document.getElementById('upiFields');
+
+  paymentSelect.addEventListener('change', function() {
+    if (this.value === 'upi') {
+      upiFields.style.display = 'block';
+      cardFields.style.display = 'none';
+    } else {
+      cardFields.style.display = 'block';
+      upiFields.style.display = 'none';
+    }
+  });
+</script>
+{% endblock %}

@@ -1,0 +1,41 @@
+/* --- Services Page Styling --- */
+body {
+  background-color: #f8f9fa;
+}
+
+.service-card {
+  border-radius: 12px;
+  transition: all 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+}
+
+.service-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+}
+
+.service-img {
+  height: 200px;
+  width: 100%;
+  border-radius: 10px;
+  object-fit: cover;
+}
+
+.service-card h5 {
+  font-weight: 600;
+  color: #212529;
+}
+
+.service-card .btn {
+  border-radius: 6px;
+  transition: 0.3s;
+}
+
+.service-card .btn:hover {
+  background-color: #007bff;
+  color: #fff;
+  border-color: #007bff;
+}

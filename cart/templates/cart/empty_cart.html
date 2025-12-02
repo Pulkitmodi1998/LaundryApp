@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+{% block title %}Empty Cart | Laundry App{% endblock %}
+{% block content %}
+<section class="text-center py-5">
+  <h3 class="text-danger fw-bold mb-3">Your Cart is Empty 🧺</h3>
+  <p class="text-muted mb-4">Please add some laundry services before proceeding to payment.</p>
+  <a href="{% url 'services' %}" class="btn btn-primary">Go to Services</a>
+</section>
+{% endblock %}

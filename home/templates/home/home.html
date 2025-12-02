@@ -1,0 +1,94 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Laundry Services Across the UK | Laundry App Store{% endblock %}
+
+{% block content %}
+<section class="hero-section container my-5">
+  <div class="row align-items-center justify-content-center">
+    <!-- Left Column: Text + Buttons -->
+    <div class="col-lg-6 col-md-10 text-center text-lg-start">
+      <h2 class="fw-bold mb-3">
+        Fresh, Clean Laundry Delivered Across the UK
+      </h2>
+      <p class="text-muted mb-4">
+        Book professional laundry and dry-cleaning services with home collection and delivery across major UK cities.
+        Fast, reliable, and affordable for busy households and professionals.
+      </p>
+
+      <div class="d-flex flex-wrap justify-content-center justify-content-lg-start gap-3">
+        <a href="{% url 'booking' %}" class="btn btn-primary btn-lg equal-btn">
+          Book Your Laundry
+        </a>
+        <a href="{% url 'services' %}" class="btn btn-outline-primary btn-lg equal-btn">
+          View Services
+        </a>
+      </div>
+
+      <p class="text-muted mt-3 small">
+        Same-day and next-day delivery available in selected UK regions.
+      </p>
+    </div>
+
+    <!-- Right Column: Image -->
+    <div class="col-lg-5 col-md-8 text-center mt-4 mt-lg-0">
+      <img src="{% static 'images/Delivery_services.png' %}" alt="Laundry Delivery Van" class="img-fluid hero-image">
+    </div>
+  </div>
+</section>
+
+<section class="services-hero text-center py-5">
+  <div class="container">
+    <h2 class="fw-bold">Why Choose Us</h2>
+    <p class="text-muted mb-5">
+      Trusted by households across the UK for quality, convenience, and care.
+    </p>
+
+    <div class="row gy-4 justify-content-center">
+
+      <!-- Card 1 -->
+      <div class="col-md-4 col-sm-6">
+        <div class="service-card shadow-sm h-100">
+          <img src="{% static 'images/Doorstep Collection.png' %}" 
+               alt="Doorstep laundry pickup UK" 
+               class="service-img mb-3">
+          <h5 class="fw-semibold mb-2">Doorstep Collection</h5>
+          <p class="small text-muted">
+            Convenient pick-up from your home or workplace anywhere in the UK,
+            with flexible collection time slots to suit your day.
+          </p>
+        </div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="col-md-4 col-sm-6">
+        <div class="service-card shadow-sm h-100">
+          <img src="{% static 'images/Premium Cleaning.png' %}" 
+               alt="Premium laundry cleaning UK" 
+               class="service-img mb-3">
+          <h5 class="fw-semibold mb-2">Premium Cleaning</h5>
+          <p class="small text-muted">
+            Expert dry-cleaning, washing and ironing using fabric-safe, UK-approved detergents
+            to protect your garments and bedding.
+          </p>
+        </div>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="col-md-4 col-sm-6">
+        <div class="service-card shadow-sm h-100">
+          <img src="{% static 'images/Express Delivery.png' %}" 
+     alt="Express laundry delivery UK" 
+     class="service-img express-delivery-img mb-3">
+          <h5 class="fw-semibold mb-2">Express Delivery</h5>
+          <p class="small text-muted">
+            Fast turnaround with next-day and same-day delivery options
+            in London, Manchester, Birmingham, Leeds, and Glasgow.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Register | Laundry App{% endblock %}
+
+{% block content %}
+<!-- ✅ Add this custom stylesheet link -->
+<link rel="stylesheet" href="{% static 'css/register.css' %}">
+
+<!-- ✅ Add a unique page class to body (this works via base.html structure) -->
+<section class="register-page">
+  <div class="container">
+    <h2 class="fw-bold text-center mb-4">Create Your Account</h2>
+
+    <form method="POST">
+      {% csrf_token %}
+      <div class="mb-3">
+        <label class="form-label">Username</label>
+        <input type="text" name="username" class="form-control" required>
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Email</label>
+        <input type="email" name="email" class="form-control" required>
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Password</label>
+        <input type="password" name="password1" class="form-control" required>
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Confirm Password</label>
+        <input type="password" name="password2" class="form-control" required>
+      </div>
+      <button type="submit" class="btn btn-success w-100">Register</button>
+    </form>
+
+    <p class="text-center mt-3">
+      Already have an account?
+      <a href="{% url 'accounts:login' %}">Login</a>
+    </p>
+  </div>
+</section>
+{% endblock %}

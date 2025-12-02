@@ -1,0 +1,79 @@
+{% extends 'base.html' %}
+
+{% block title %}Book Your Laundry Collection | Laundry App Store UK{% endblock %}
+
+{% block content %}
+<section class="py-5">
+  <div class="container">
+
+    <div class="row justify-content-center">
+      <div class="col-lg-8">
+
+        <h2 class="fw-bold mb-3 text-center">Book Your Laundry Collection</h2>
+        <p class="text-muted text-center mb-4">
+          Fill in your details to schedule pick-up and delivery anywhere in the UK.
+          We will confirm your collection time by email or SMS.
+        </p>
+
+      {% if messages %}
+  <div class="container mt-3">
+    {% for message in messages %}
+      <div class="alert {% if message.tags %}alert-{{ message.tags }}{% else %}alert-info{% endif %} text-center" style="max-width:700px; margin:auto;">
+        {{ message }}
+      </div>
+    {% endfor %}
+  </div>
+{% endif %}
+
+        <form method="post" class="card p-4 shadow-sm">
+          {% csrf_token %}
+          <div class="row g-3">
+            <div class="col-md-6">
+              {{ form.full_name.label_tag }} {{ form.full_name }}
+            </div>
+            <div class="col-md-6">
+              {{ form.email.label_tag }} {{ form.email }}
+            </div>
+            <div class="col-md-6">
+              {{ form.phone.label_tag }} {{ form.phone }}
+            </div>
+            <div class="col-md-6">
+              {{ form.service.label_tag }} {{ form.service }}
+            </div>
+            <div class="col-md-6">
+              {{ form.pickup_date.label_tag }} {{ form.pickup_date }}
+            </div>
+            <div class="col-md-6">
+              {{ form.pickup_time.label_tag }} {{ form.pickup_time }}
+            </div>
+            <div class="col-12">
+              {{ form.address.label_tag }} {{ form.address }}
+            </div>
+            <div class="col-12">
+              {{ form.notes.label_tag }} {{ form.notes }}
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary mt-4">
+            Submit Booking
+          </button>
+        </form>
+
+        <p class="small text-muted text-center mt-3">
+          Your booking has been successfully submitted once you see the confirmation message.
+          Our team will contact you shortly with collection details.
+        </p>
+
+      </div>
+    </div>
+  </div>
+</section>
+<script>
+  setTimeout(() => {
+    document.querySelectorAll('.alert').forEach(alert => {
+      alert.style.transition = "opacity 0.5s ease";
+      alert.style.opacity = "0";
+      setTimeout(() => alert.remove(), 500);
+    });
+  }, 4000);
+</script>
+{% endblock %}

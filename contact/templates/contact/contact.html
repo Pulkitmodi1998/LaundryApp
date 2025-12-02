@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+
+{% block title %}Contact Our UK Support Team | Laundry App Store{% endblock %}
+
+{% block content %}
+<section class="py-5">
+  <div class="container">
+    <h2 class="fw-bold mb-3 text-center">Contact Our UK Support Team</h2>
+    <p class="text-muted text-center mb-4">
+      Whether you have a query about pricing, delivery times, or corporate partnerships,
+      our UK-based customer care team is here to help.
+    </p>
+
+    <div class="contact-row">
+      <!-- Left: Form -->
+      <div class="contact-form">
+        {% if messages %}
+          {% for message in messages %}
+            <div class="alert alert-success">{{ message }}</div>
+          {% endfor %}
+        {% endif %}
+
+        <form method="post">
+          {% csrf_token %}
+          <div class="mb-3">{{ form.name.label_tag }} {{ form.name }}</div>
+          <div class="mb-3">{{ form.email.label_tag }} {{ form.email }}</div>
+          <div class="mb-3">{{ form.subject.label_tag }} {{ form.subject }}</div>
+          <div class="mb-3">{{ form.message.label_tag }} {{ form.message }}</div>
+          <button type="submit" class="btn btn-primary">Send Message</button>
+        </form>
+      </div>
+
+      <!-- Right: Office Info -->
+      <div class="office-info">
+        <h5>UK Office Details</h5>
+        <p><strong>Laundry App Store UK</strong></p>
+        <p>123 Baker Street, London, W1U 6RT</p>
+        <p>United Kingdom</p>
+        <p><strong>Phone:</strong> +44 20 7946 0991</p>
+        <p><strong>Email:</strong> support@laundryapp.co.uk</p>
+
+        <h6 class="mt-4 mb-2">Business Hours (UK)</h6>
+        <p>Mon – Fri: 8:00 AM – 8:00 PM</p>
+        <p>Saturday: 9:00 AM – 6:00 PM</p>
+        <p>Sunday: 10:00 AM – 4:00 PM</p>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

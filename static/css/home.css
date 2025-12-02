@@ -1,0 +1,122 @@
+/* Make both buttons equal in size */
+.btn-group-equal {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+/* Equal button width */
+.equal-btn {
+  width: 100%;
+  max-width: 480px; /* adjust width for desired size */
+  text-align: center;
+}
+
+/* Make the outline button look similar in height to the filled button */
+.equal-btn.btn-outline-primary {
+  border-width: 2px;
+  padding: 0.75rem 1rem;
+}
+
+/* Add hover effects */
+.equal-btn.btn-outline-primary:hover {
+  background-color: #0d6efd;
+  color: #fff;
+}
+/* ----------------------------------------------
+   HERO SECTION - Desktop + Mobile Responsive
+---------------------------------------------- */
+
+.hero-section {
+  background-color: #f8faff;
+  padding: 4rem 1rem;
+  border-radius: 12px;
+}
+
+/* Headings */
+.hero-section h2 {
+  font-size: 2rem;
+  line-height: 1.3;
+  color: #0c1a2a;
+}
+
+/* Paragraph */
+.hero-section p {
+  font-size: 1rem;
+  color: #555;
+}
+
+/* Buttons */
+.equal-btn {
+  min-width: 200px;
+  padding: 0.8rem 1.2rem;
+  font-weight: 600;
+  border-radius: 8px;
+  text-align: center;
+  transition: all 0.3s ease-in-out;
+}
+
+/* Hover effects */
+.equal-btn.btn-outline-primary:hover {
+  background-color: #0d6efd;
+  color: #fff;
+}
+
+/* Hero Image */
+.hero-image {
+  max-width: 100%;
+  height: auto;
+  transition: transform 0.3s ease;
+}
+
+.hero-image:hover {
+  transform: scale(1.03);
+}
+
+/* ----------------------------------------------
+   Responsive Adjustments
+---------------------------------------------- */
+
+/* Medium screens */
+@media (max-width: 992px) {
+  .hero-section {
+    text-align: center;
+  }
+
+  .hero-section h2 {
+    font-size: 1.8rem;
+  }
+
+  .hero-section .equal-btn {
+    width: 100%;
+  }
+}
+
+/* Mobile screens */
+@media (max-width: 576px) {
+  .hero-section {
+    padding: 3rem 1rem;
+  }
+
+  .hero-section h2 {
+    font-size: 1.5rem;
+  }
+
+  .hero-image {
+    max-width: 80%;
+    margin-top: 20px;
+  }
+}
+
+/* Responsive layout: buttons side-by-side on desktop */
+@media (min-width: 768px) {
+  .btn-group-equal {
+    flex-direction: row;
+    justify-content: center;
+  }
+
+  .equal-btn {
+    max-width: 350px;
+  }
+}
